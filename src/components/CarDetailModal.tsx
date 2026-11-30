@@ -40,21 +40,21 @@ const CarDetailModal = ({ car, isOpen, onClose }: CarDetailModalProps) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl w-[95vw] max-h-[92vh] overflow-y-auto animate-scale-in">
+      <DialogContent className="w-[95vw] max-w-6xl min-w-0 max-h-[92vh] overflow-y-auto overflow-x-hidden animate-scale-in">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-gray-900">
             {car.year} {car.make} {car.model}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
-          <div>
-            <Carousel className="w-full" setApi={setApi}>
+        <div className="min-w-0 max-w-full space-y-6">
+          <div className="min-w-0 max-w-full">
+            <Carousel className="w-full min-w-0 max-w-full" setApi={setApi}>
               <CarouselContent>
                 {carImages.map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="relative aspect-video overflow-hidden rounded-lg bg-gray-100">
-                      <img src={image} alt={`${car.year} ${car.make} ${car.model} - Image ${index + 1}`} className="w-full h-full object-cover" />
+                    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
+                      <img src={image} alt={`${car.year} ${car.make} ${car.model} - Image ${index + 1}`} className="w-full h-full object-contain" />
                     </div>
                   </CarouselItem>
                 ))}
@@ -68,7 +68,7 @@ const CarDetailModal = ({ car, isOpen, onClose }: CarDetailModalProps) => {
             </Carousel>
 
             {carImages.length > 1 && (
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
+              <div className="mt-3 flex w-full min-w-0 max-w-full gap-2 overflow-x-auto pb-2">
                 {carImages.map((image, index) => (
                   <button
                     key={index}
