@@ -1,6 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import { cars } from "./carsData";
 
+describe("Trucks awaiting listing details", () => {
+  for (const expected of [
+    { id: 37, year: 2003, make: "Toyota", model: "Tundra", engineType: "3.4L V6 / 4.7L i-FORCE V8 (confirm)", transmission: "4-Speed Automatic / 5-Speed Manual (confirm)" },
+    { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
+  ]) {
+    test(`${expected.year} ${expected.make} ${expected.model} is available without fabricated price or mileage`, () => {
+      expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: null, mileage: null, image: "/placeholder.svg" });
+    });
+  }
+});
+
 describe("November inventory additions", () => {
   const listings = [
     { year: 2005, make: "Toyota", model: "Corolla CE", price: 4880, mileage: 168830, paintColor: "Blue", interiorColor: "Beige", condition: "Not provided", status: "available" },

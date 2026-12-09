@@ -88,10 +88,10 @@ const CarDetailModal = ({ car, isOpen, onClose }: CarDetailModalProps) => {
           </div>
 
           <div className="flex flex-wrap justify-between items-center gap-3">
-            <span className="text-3xl font-bold text-blue-600">${car.price.toLocaleString()}</span>
+            <span className="text-3xl font-bold text-blue-600">{car.price == null ? "Price coming soon" : `$${car.price.toLocaleString()}`}</span>
             <div className="flex items-center text-gray-600">
               <Gauge className="w-5 h-5 mr-2" />
-              <span className="text-lg">{car.mileage.toLocaleString()} miles</span>
+              <span className="text-lg">{car.mileage == null ? "Mileage pending" : `${car.mileage.toLocaleString()} miles`}</span>
             </div>
           </div>
 

@@ -35,10 +35,10 @@ const CarGridCard = ({ car, onClick }: CarGridCardProps) => {
           {car.year} {car.make} {car.model}
         </h3>
         
-        <div className="flex justify-between items-center mb-3">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-2xl font-bold text-blue-600">
-              ${car.price.toLocaleString()}
+              {car.price == null ? "Price coming soon" : `$${car.price.toLocaleString()}`}
             </span>
             {isSold ? (
               <Badge className="bg-red-500 text-white text-xs">Sold</Badge>
@@ -47,7 +47,7 @@ const CarGridCard = ({ car, onClick }: CarGridCardProps) => {
             )}
           </div>
           <span className="text-gray-600">
-            {car.mileage.toLocaleString()} mi
+            {car.mileage == null ? "Mileage pending" : `${car.mileage.toLocaleString()} mi`}
           </span>
         </div>
         
