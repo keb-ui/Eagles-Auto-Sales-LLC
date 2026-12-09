@@ -2,6 +2,12 @@ import { describe, expect, test } from "bun:test";
 import { cars } from "./carsData";
 
 describe("Trucks awaiting listing details", () => {
+  test("the 2003 Tundra and 2007 Titan are last in available inventory", () => {
+    expect(cars.filter(car => car.status !== "sold").slice(-2).map(car => ({ year: car.year, make: car.make, model: car.model }))).toEqual([
+      { year: 2003, make: "Toyota", model: "Tundra" },
+      { year: 2007, make: "Nissan", model: "Titan" },
+    ]);
+  });
   for (const expected of [
     { id: 37, year: 2003, make: "Toyota", model: "Tundra", engineType: "3.4L V6 / 4.7L i-FORCE V8 (confirm)", transmission: "4-Speed Automatic / 5-Speed Manual (confirm)" },
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
