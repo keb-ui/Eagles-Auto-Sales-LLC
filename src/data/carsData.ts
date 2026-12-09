@@ -99,7 +99,7 @@ export const cars = [
     driveType: "4WD",
     paintColor: "Green",
     interiorColor: "Black",
-    status: "available"
+    status: "sold"
   },
   {
     id: 36,
@@ -429,7 +429,8 @@ export const cars = [
     fuelType: "Gasoline",
     bodyType: "Minivan",
     driveType: "FWD",
-    paintColor: "Burgundy"
+    paintColor: "Burgundy",
+    status: "sold"
   },
   {
     id: 8,
