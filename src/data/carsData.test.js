@@ -1,17 +1,24 @@
 import { describe, expect, test } from "bun:test";
 import { cars } from "./carsData";
 
-describe("Trucks awaiting listing details", () => {
+describe("2007 Nissan Titan supplied details", () => {
   test("the 2007 Titan remains last in available inventory", () => {
     expect(cars.filter(car => car.status !== "sold").at(-1)?.id).toBe(38);
   });
   for (const expected of [
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
   ]) {
-    test(`${expected.year} ${expected.make} ${expected.model} is available without fabricated price or mileage`, () => {
-      expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: null, mileage: null, image: "/placeholder.svg" });
+    test(`${expected.year} ${expected.make} ${expected.model} retains the supplied price, mileage and specifications`, () => {
+      expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: 4500, mileage: 248751, driveType: "4WD", fuelType: "Gasoline", paintColor: "Red", interiorColor: "Tan" });
     });
   }
+  test("orders exterior photos before seats and the odometer", () => {
+    const truck = cars.find(car => car.id === 38);
+    expect(truck.images.map(url => url.split('/').pop())).toEqual([
+      "2007-titan-1.webp", "2007-titan-2.webp", "2007-titan-3.png", "2007-titan-4.png", "2007-titan-5.png",
+    ]);
+    expect(truck.image).toBe(truck.images[0]);
+  });
 });
 
 describe("2003 Toyota Tundra supplied details", () => {

@@ -1,4 +1,5 @@
-# Tundra price and placement
+# Titan listing update
 
-- [x] Set the 2003 Tundra price to $2,600 and move it first in available inventory.
-- [x] Check the price and position in the inventory and car popup (31 tests passed; preview confirmed).
+- [x] Add supplied $4,500 price, mileage, colors and 4WD specifications.
+- [x] Add five photos: front, rear, front seats, rear seats, odometer.
+- [ ] Check inventory tests and the Titan popup.

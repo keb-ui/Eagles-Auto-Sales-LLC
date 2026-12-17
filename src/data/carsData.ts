@@ -9,6 +9,11 @@ import tundraPhoto7 from "@/assets/2003-tundra-7.png.asset.json";
 import tundraPhoto8 from "@/assets/2003-tundra-8.png.asset.json";
 import tundraPhoto9 from "@/assets/2003-tundra-9.png.asset.json";
 import tundraPhoto10 from "@/assets/2003-tundra-10.png.asset.json";
+import titanPhoto1 from "@/assets/2007-titan-1.webp.asset.json";
+import titanPhoto2 from "@/assets/2007-titan-2.webp.asset.json";
+import titanPhoto3 from "@/assets/2007-titan-3.png.asset.json";
+import titanPhoto4 from "@/assets/2007-titan-4.png.asset.json";
+import titanPhoto5 from "@/assets/2007-titan-5.png.asset.json";
 
 export const cars = [
   {
@@ -1208,20 +1213,21 @@ export const cars = [
     make: "Nissan",
     model: "Titan",
     year: 2007,
-    price: null as number | null,
-    mileage: null as number | null,
-    images: ["/placeholder.svg"],
-    image: "/placeholder.svg",
-    features: ["V8 Engine", "Automatic Transmission"],
+    price: 4500,
+    mileage: 248751,
+    images: [titanPhoto1.url, titanPhoto2.url, titanPhoto3.url, titanPhoto4.url, titanPhoto5.url],
+    image: titanPhoto1.url,
+    features: ["V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
     condition: "Not provided",
-    description: "2007 Nissan Titan. 5.6L V8 with a 5-speed automatic transmission. Price, mileage, photos, VIN, trim and drivetrain details coming soon. E85 compatibility and fuel economy depend on the configuration and are awaiting confirmation.",
+    description: "2007 Nissan Titan 4WD with 248,751 miles. 5.6L V8 gasoline engine and 5-speed automatic transmission. Exterior: Red. Interior: Tan. VIN coming soon.",
     engineType: "5.6L V8",
     transmission: "5-Speed Automatic",
-    fuelEconomy: "Pending drivetrain confirmation",
-    fuelType: "Gasoline (E85 compatibility unconfirmed)",
+    fuelEconomy: "Not provided",
+    fuelType: "Gasoline",
+    driveType: "4WD",
     bodyType: "Truck",
-    paintColor: "Not provided",
-    interiorColor: "Not provided",
+    paintColor: "Red",
+    interiorColor: "Tan",
     status: "available"
   },
 ];
