@@ -1,4 +1,4 @@
-# Tundra additional photos
+# Tundra price and placement
 
-- [x] Add four interior and odometer photos after the exterior and bed photos.
-- [x] Verify all ten photos load and follow the intended order in the popup (30 tests passed; odometer thumbnail checked).
+- [x] Set the 2003 Tundra price to $2,600 and move it first in available inventory.
+- [x] Check the price and position in the inventory and car popup (31 tests passed; preview confirmed).

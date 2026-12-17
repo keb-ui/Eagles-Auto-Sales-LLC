@@ -2,11 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { cars } from "./carsData";
 
 describe("Trucks awaiting listing details", () => {
-  test("the 2003 Tundra and 2007 Titan are last in available inventory", () => {
-    expect(cars.filter(car => car.status !== "sold").slice(-2).map(car => ({ year: car.year, make: car.make, model: car.model }))).toEqual([
-      { year: 2003, make: "Toyota", model: "Tundra" },
-      { year: 2007, make: "Nissan", model: "Titan" },
-    ]);
+  test("the 2007 Titan remains last in available inventory", () => {
+    expect(cars.filter(car => car.status !== "sold").at(-1)?.id).toBe(38);
   });
   for (const expected of [
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
@@ -28,11 +25,14 @@ describe("2003 Toyota Tundra supplied details", () => {
   test("retains the supplied exterior and interior colors", () => {
     expect(truck()).toMatchObject({ paintColor: "Black", interiorColor: "Brown" });
   });
-  test("lists Access Cab and Limited trim without fabricating a price", () => {
+  test("lists Access Cab and Limited trim at the supplied $2,600 price", () => {
     expect(truck()?.features).toContain("Access Cab");
     expect(truck()?.features).toContain("Limited Trim");
-    expect(truck()?.price).toBeNull();
+    expect(truck()?.price).toBe(2600);
     expect(truck()?.status).toBe("available");
+  });
+  test("places the Tundra first in available inventory", () => {
+    expect(cars.filter(car => car.status !== "sold")[0]?.id).toBe(37);
   });
   test("uses ten photos with the exterior first and odometer last", () => {
     expect(truck()?.images).toHaveLength(10);

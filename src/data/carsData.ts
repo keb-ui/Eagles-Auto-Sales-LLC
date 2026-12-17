@@ -12,6 +12,28 @@ import tundraPhoto10 from "@/assets/2003-tundra-10.png.asset.json";
 
 export const cars = [
   {
+    id: 37,
+    make: "Toyota",
+    model: "Tundra",
+    year: 2003,
+    price: 2600,
+    mileage: 262056,
+    images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url, tundraPhoto7.url, tundraPhoto8.url, tundraPhoto9.url, tundraPhoto10.url],
+    image: tundraPhoto1.url,
+    features: ["Access Cab", "Limited Trim", "V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
+    condition: "Not provided",
+    description: "2003 Toyota Tundra Access Cab V8 Limited 4WD with 262,056 miles. 4.7L 8-cylinder gasoline engine and automatic transmission. Exterior: Black. Interior: Brown. VIN coming soon.",
+    engineType: "4.7L V8",
+    transmission: "4-Speed Automatic",
+    fuelEconomy: "Not provided",
+    fuelType: "Gasoline",
+    driveType: "4WD",
+    bodyType: "Truck",
+    paintColor: "Black",
+    interiorColor: "Brown",
+    status: "available"
+  },
+  {
     id: 33,
     make: "Toyota",
     model: "Corolla CE",
@@ -1180,28 +1202,6 @@ export const cars = [
     fuelEconomy: "30 city / 38 highway",
     fuelType: "Gasoline",
     status: "sold"
-  },
-  {
-    id: 37,
-    make: "Toyota",
-    model: "Tundra",
-    year: 2003,
-    price: null as number | null,
-    mileage: 262056,
-    images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url, tundraPhoto7.url, tundraPhoto8.url, tundraPhoto9.url, tundraPhoto10.url],
-    image: tundraPhoto1.url,
-    features: ["Access Cab", "Limited Trim", "V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
-    condition: "Not provided",
-    description: "2003 Toyota Tundra Access Cab V8 Limited 4WD with 262,056 miles. 4.7L 8-cylinder gasoline engine and automatic transmission. Exterior: Black. Interior: Brown. Price and VIN coming soon.",
-    engineType: "4.7L V8",
-    transmission: "4-Speed Automatic",
-    fuelEconomy: "Not provided",
-    fuelType: "Gasoline",
-    driveType: "4WD",
-    bodyType: "Truck",
-    paintColor: "Black",
-    interiorColor: "Brown",
-    status: "available"
   },
   {
     id: 38,
