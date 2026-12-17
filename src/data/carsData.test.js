@@ -9,13 +9,36 @@ describe("Trucks awaiting listing details", () => {
     ]);
   });
   for (const expected of [
-    { id: 37, year: 2003, make: "Toyota", model: "Tundra", engineType: "3.4L V6 / 4.7L i-FORCE V8 (confirm)", transmission: "4-Speed Automatic / 5-Speed Manual (confirm)" },
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
   ]) {
     test(`${expected.year} ${expected.make} ${expected.model} is available without fabricated price or mileage`, () => {
       expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: null, mileage: null, image: "/placeholder.svg" });
     });
   }
+});
+
+describe("2003 Toyota Tundra supplied details", () => {
+  const truck = () => cars.find(car => car.id === 37);
+  test("retains the supplied mileage", () => {
+    expect(truck()?.mileage).toBe(262056);
+  });
+  test("lists the confirmed engine, transmission and drivetrain", () => {
+    expect(truck()).toMatchObject({ engineType: "4.7L V8", transmission: "4-Speed Automatic", driveType: "4WD", fuelType: "Gasoline" });
+  });
+  test("retains the supplied exterior and interior colors", () => {
+    expect(truck()).toMatchObject({ paintColor: "Black", interiorColor: "Brown" });
+  });
+  test("lists Access Cab and Limited trim without fabricating a price", () => {
+    expect(truck()?.features).toContain("Access Cab");
+    expect(truck()?.features).toContain("Limited Trim");
+    expect(truck()?.price).toBeNull();
+    expect(truck()?.status).toBe("available");
+  });
+  test("uses six photos with the first as the listing image", () => {
+    expect(truck()?.images).toHaveLength(6);
+    expect(truck()?.image).toBe(truck()?.images[0]);
+    expect(truck()?.image).not.toBe("/placeholder.svg");
+  });
 });
 
 describe("November inventory additions", () => {

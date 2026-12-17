@@ -1,4 +1,11 @@
 
+import tundraPhoto1 from "@/assets/2003-tundra-1.png.asset.json";
+import tundraPhoto2 from "@/assets/2003-tundra-2.png.asset.json";
+import tundraPhoto3 from "@/assets/2003-tundra-3.png.asset.json";
+import tundraPhoto4 from "@/assets/2003-tundra-4.png.asset.json";
+import tundraPhoto5 from "@/assets/2003-tundra-5.png.asset.json";
+import tundraPhoto6 from "@/assets/2003-tundra-6.png.asset.json";
+
 export const cars = [
   {
     id: 33,
@@ -1176,19 +1183,20 @@ export const cars = [
     model: "Tundra",
     year: 2003,
     price: null as number | null,
-    mileage: null as number | null,
-    images: ["/placeholder.svg"],
-    image: "/placeholder.svg",
-    features: [],
+    mileage: 262056,
+    images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url],
+    image: tundraPhoto1.url,
+    features: ["Access Cab", "Limited Trim", "V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
     condition: "Not provided",
-    description: "2003 Toyota Tundra. Price, mileage, photos, VIN and trim details coming soon. This model offered a 3.4L V6 or 4.7L i-FORCE V8; this truck's engine, transmission and drivetrain are awaiting confirmation.",
-    engineType: "3.4L V6 / 4.7L i-FORCE V8 (confirm)",
-    transmission: "4-Speed Automatic / 5-Speed Manual (confirm)",
-    fuelEconomy: "Pending engine and drivetrain confirmation",
+    description: "2003 Toyota Tundra Access Cab V8 Limited 4WD with 262,056 miles. 4.7L 8-cylinder gasoline engine and automatic transmission. Exterior: Black. Interior: Brown. Price and VIN coming soon.",
+    engineType: "4.7L V8",
+    transmission: "4-Speed Automatic",
+    fuelEconomy: "Not provided",
     fuelType: "Gasoline",
+    driveType: "4WD",
     bodyType: "Truck",
-    paintColor: "Not provided",
-    interiorColor: "Not provided",
+    paintColor: "Black",
+    interiorColor: "Brown",
     status: "available"
   },
   {

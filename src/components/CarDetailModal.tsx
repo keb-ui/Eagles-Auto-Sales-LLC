@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
-import { CheckCircle, Phone, MessageCircle, Calendar, ExternalLink, Car, Gauge, Fuel, Settings } from "lucide-react";
+import { CheckCircle, Phone, MessageCircle, Calendar, ExternalLink, Car, Gauge, Fuel, Settings, Palette, Armchair } from "lucide-react";
 import { Car as CarType } from "@/data/carsData";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +36,8 @@ const CarDetailModal = ({ car, isOpen, onClose }: CarDetailModalProps) => {
     { icon: Settings, label: "Transmission", value: car.transmission },
     { icon: Fuel, label: "Fuel Type", value: car.fuelType },
     { icon: Gauge, label: "Fuel Economy", value: car.fuelEconomy },
+    ...(car.paintColor && car.paintColor !== "Not provided" ? [{ icon: Palette, label: "Exterior Color", value: car.paintColor }] : []),
+    ...(car.interiorColor && car.interiorColor !== "Not provided" ? [{ icon: Armchair, label: "Interior Color", value: car.interiorColor }] : []),
   ];
 
   return (
