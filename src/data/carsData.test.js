@@ -34,10 +34,13 @@ describe("2003 Toyota Tundra supplied details", () => {
     expect(truck()?.price).toBeNull();
     expect(truck()?.status).toBe("available");
   });
-  test("uses six photos with the first as the listing image", () => {
-    expect(truck()?.images).toHaveLength(6);
+  test("uses ten photos with the exterior first and odometer last", () => {
+    expect(truck()?.images).toHaveLength(10);
     expect(truck()?.image).toBe(truck()?.images[0]);
     expect(truck()?.image).not.toBe("/placeholder.svg");
+    expect(truck()?.images.map(url => url.split('/').pop())).toEqual(
+      Array.from({ length: 10 }, (_, index) => `2003-tundra-${index + 1}.png`)
+    );
   });
 });
 

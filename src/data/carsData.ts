@@ -5,6 +5,10 @@ import tundraPhoto3 from "@/assets/2003-tundra-3.png.asset.json";
 import tundraPhoto4 from "@/assets/2003-tundra-4.png.asset.json";
 import tundraPhoto5 from "@/assets/2003-tundra-5.png.asset.json";
 import tundraPhoto6 from "@/assets/2003-tundra-6.png.asset.json";
+import tundraPhoto7 from "@/assets/2003-tundra-7.png.asset.json";
+import tundraPhoto8 from "@/assets/2003-tundra-8.png.asset.json";
+import tundraPhoto9 from "@/assets/2003-tundra-9.png.asset.json";
+import tundraPhoto10 from "@/assets/2003-tundra-10.png.asset.json";
 
 export const cars = [
   {
@@ -1184,7 +1188,7 @@ export const cars = [
     year: 2003,
     price: null as number | null,
     mileage: 262056,
-    images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url],
+    images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url, tundraPhoto7.url, tundraPhoto8.url, tundraPhoto9.url, tundraPhoto10.url],
     image: tundraPhoto1.url,
     features: ["Access Cab", "Limited Trim", "V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
     condition: "Not provided",
