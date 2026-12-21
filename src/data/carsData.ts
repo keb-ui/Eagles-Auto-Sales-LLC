@@ -14,6 +14,10 @@ import titanPhoto2 from "@/assets/2007-titan-2.webp.asset.json";
 import titanPhoto3 from "@/assets/2007-titan-3.png.asset.json";
 import titanPhoto4 from "@/assets/2007-titan-4.png.asset.json";
 import titanPhoto5 from "@/assets/2007-titan-5.png.asset.json";
+import titanPhoto6 from "@/assets/2007-titan-6.png.asset.json";
+import titanPhoto7 from "@/assets/2007-titan-7.webp.asset.json";
+import titanPhoto8 from "@/assets/2007-titan-8.webp.asset.json";
+import titanPhoto9 from "@/assets/2007-titan-9.png.asset.json";
 
 export const cars = [
   {
@@ -21,7 +25,7 @@ export const cars = [
     make: "Toyota",
     model: "Tundra",
     year: 2003,
-    price: 2600,
+    price: 5000,
     mileage: 262056,
     images: [tundraPhoto1.url, tundraPhoto2.url, tundraPhoto3.url, tundraPhoto4.url, tundraPhoto5.url, tundraPhoto6.url, tundraPhoto7.url, tundraPhoto8.url, tundraPhoto9.url, tundraPhoto10.url],
     image: tundraPhoto1.url,
@@ -1213,10 +1217,10 @@ export const cars = [
     make: "Nissan",
     model: "Titan",
     year: 2007,
-    price: 4500,
+    price: 5500,
     mileage: 248751,
-    images: [titanPhoto1.url, titanPhoto2.url, titanPhoto3.url, titanPhoto4.url, titanPhoto5.url],
-    image: titanPhoto1.url,
+    images: [titanPhoto6.url, titanPhoto1.url, titanPhoto7.url, titanPhoto9.url, titanPhoto2.url, titanPhoto8.url, titanPhoto3.url, titanPhoto4.url, titanPhoto5.url],
+    image: titanPhoto6.url,
     features: ["V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
     condition: "Not provided",
     description: "2007 Nissan Titan 4WD with 248,751 miles. 5.6L V8 gasoline engine and 5-speed automatic transmission. Exterior: Red. Interior: Tan. VIN coming soon.",

@@ -9,13 +9,13 @@ describe("2007 Nissan Titan supplied details", () => {
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
   ]) {
     test(`${expected.year} ${expected.make} ${expected.model} retains the supplied price, mileage and specifications`, () => {
-      expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: 4500, mileage: 248751, driveType: "4WD", fuelType: "Gasoline", paintColor: "Red", interiorColor: "Tan" });
+      expect(cars.find(car => car.id === expected.id)).toMatchObject({ ...expected, status: "available", price: 5500, mileage: 248751, driveType: "4WD", fuelType: "Gasoline", paintColor: "Red", interiorColor: "Tan" });
     });
   }
   test("orders exterior photos before seats and the odometer", () => {
     const truck = cars.find(car => car.id === 38);
     expect(truck.images.map(url => url.split('/').pop())).toEqual([
-      "2007-titan-1.webp", "2007-titan-2.webp", "2007-titan-3.png", "2007-titan-4.png", "2007-titan-5.png",
+      "2007-titan-6.png", "2007-titan-1.webp", "2007-titan-7.webp", "2007-titan-9.png", "2007-titan-2.webp", "2007-titan-8.webp", "2007-titan-3.png", "2007-titan-4.png", "2007-titan-5.png",
     ]);
     expect(truck.image).toBe(truck.images[0]);
   });
@@ -32,10 +32,10 @@ describe("2003 Toyota Tundra supplied details", () => {
   test("retains the supplied exterior and interior colors", () => {
     expect(truck()).toMatchObject({ paintColor: "Black", interiorColor: "Brown" });
   });
-  test("lists Access Cab and Limited trim at the supplied $2,600 price", () => {
+  test("lists Access Cab and Limited trim at the supplied $5,000 price", () => {
     expect(truck()?.features).toContain("Access Cab");
     expect(truck()?.features).toContain("Limited Trim");
-    expect(truck()?.price).toBe(2600);
+    expect(truck()?.price).toBe(5000);
     expect(truck()?.status).toBe("available");
   });
   test("places the Tundra first in available inventory", () => {
