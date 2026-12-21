@@ -1,5 +1,4 @@
-# Truck prices and Titan photos
+# Titan inventory placement
 
-- [x] Set the Titan to $5,500 and the 2003 Tundra to $5,000.
-- [x] Add four Titan photos, with exterior walk-around before interior and odometer.
-- [x] Verify prices and the nine-photo gallery in the preview and tests (32 tests passed; both popup prices and all Titan photos checked).
+- [x] Move the 2007 Nissan Titan to first in available inventory, followed by the Tundra.
+- [x] Verify the ordering in tests and the preview (32 tests passed; Titan first and Tundra second confirmed).

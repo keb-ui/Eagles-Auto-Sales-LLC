@@ -21,6 +21,29 @@ import titanPhoto9 from "@/assets/2007-titan-9.png.asset.json";
 
 export const cars = [
   {
+    id: 38,
+    make: "Nissan",
+    model: "Titan",
+    year: 2007,
+    price: 5500,
+    mileage: 248751,
+    images: [titanPhoto6.url, titanPhoto1.url, titanPhoto7.url, titanPhoto9.url, titanPhoto2.url, titanPhoto8.url, titanPhoto3.url, titanPhoto4.url, titanPhoto5.url],
+    image: titanPhoto6.url,
+    features: ["V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
+    condition: "Not provided",
+    description: "2007 Nissan Titan 4WD with 248,751 miles. 5.6L V8 gasoline engine and 5-speed automatic transmission. Exterior: Red. Interior: Tan. VIN coming soon.",
+    engineType: "5.6L V8",
+    transmission: "5-Speed Automatic",
+    fuelEconomy: "Not provided",
+    fuelType: "Gasoline",
+    driveType: "4WD",
+    bodyType: "Truck",
+    paintColor: "Red",
+    interiorColor: "Tan",
+    status: "available"
+  },
+
+  {
     id: 37,
     make: "Toyota",
     model: "Tundra",
@@ -1211,28 +1234,6 @@ export const cars = [
     fuelEconomy: "30 city / 38 highway",
     fuelType: "Gasoline",
     status: "sold"
-  },
-  {
-    id: 38,
-    make: "Nissan",
-    model: "Titan",
-    year: 2007,
-    price: 5500,
-    mileage: 248751,
-    images: [titanPhoto6.url, titanPhoto1.url, titanPhoto7.url, titanPhoto9.url, titanPhoto2.url, titanPhoto8.url, titanPhoto3.url, titanPhoto4.url, titanPhoto5.url],
-    image: titanPhoto6.url,
-    features: ["V8 Engine", "Automatic Transmission", "4-Wheel Drive"],
-    condition: "Not provided",
-    description: "2007 Nissan Titan 4WD with 248,751 miles. 5.6L V8 gasoline engine and 5-speed automatic transmission. Exterior: Red. Interior: Tan. VIN coming soon.",
-    engineType: "5.6L V8",
-    transmission: "5-Speed Automatic",
-    fuelEconomy: "Not provided",
-    fuelType: "Gasoline",
-    driveType: "4WD",
-    bodyType: "Truck",
-    paintColor: "Red",
-    interiorColor: "Tan",
-    status: "available"
   },
 ];
 

@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { cars } from "./carsData";
 
 describe("2007 Nissan Titan supplied details", () => {
-  test("the 2007 Titan remains last in available inventory", () => {
-    expect(cars.filter(car => car.status !== "sold").at(-1)?.id).toBe(38);
+  test("the 2007 Titan is first in available inventory", () => {
+    expect(cars.filter(car => car.status !== "sold")[0]?.id).toBe(38);
   });
   for (const expected of [
     { id: 38, year: 2007, make: "Nissan", model: "Titan", engineType: "5.6L V8", transmission: "5-Speed Automatic" },
@@ -38,8 +38,8 @@ describe("2003 Toyota Tundra supplied details", () => {
     expect(truck()?.price).toBe(5000);
     expect(truck()?.status).toBe("available");
   });
-  test("places the Tundra first in available inventory", () => {
-    expect(cars.filter(car => car.status !== "sold")[0]?.id).toBe(37);
+  test("places the Tundra immediately after the Titan in available inventory", () => {
+    expect(cars.filter(car => car.status !== "sold")[1]?.id).toBe(37);
   });
   test("uses ten photos with the exterior first and odometer last", () => {
     expect(truck()?.images).toHaveLength(10);
