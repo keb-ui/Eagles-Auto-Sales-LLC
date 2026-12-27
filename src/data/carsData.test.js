@@ -1,5 +1,27 @@
 import { describe, expect, test } from "bun:test";
-import { cars } from "./carsData";
+import { cars, filterAvailableCars, inventoryFilters } from "./carsData";
+
+describe("Available inventory type filters", () => {
+  test("All retains every available vehicle in its current order", () => {
+    expect(filterAvailableCars("All").map(car => car.id)).toEqual(cars.filter(car => car.status !== "sold").map(car => car.id));
+  });
+  test("Cars includes sedans, hatchbacks and minivans", () => {
+    expect(filterAvailableCars("Cars").map(car => car.id)).toEqual([33, 34, 32, 31, 29, 28, 26, 19, 20, 21, 23, 22, 7]);
+  });
+  test("Trucks includes all available pickups in order", () => {
+    expect(filterAvailableCars("Trucks").map(car => car.id)).toEqual([38, 37, 8]);
+  });
+  test("SUVs includes all available SUVs in order", () => {
+    expect(filterAvailableCars("SUVs").map(car => car.id)).toEqual([36, 27, 24, 12]);
+  });
+  test("sold vehicles never appear in any filter or its count", () => {
+    for (const filter of inventoryFilters) {
+      expect(filterAvailableCars(filter).some(car => car.status === "sold")).toBe(false);
+    }
+    expect(filterAvailableCars("Cars").some(car => car.id === 25)).toBe(false);
+    expect(filterAvailableCars("Trucks").some(car => car.id === 35)).toBe(false);
+  });
+});
 
 describe("2007 Nissan Titan supplied details", () => {
   test("the 2007 Titan is first in available inventory", () => {

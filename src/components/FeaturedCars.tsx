@@ -1,13 +1,28 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import CarGridCard from './CarGridCard';
 import CarDetailModal from './CarDetailModal';
-import { cars, Car } from '@/data/carsData';
+import { Car, filterAvailableCars, inventoryFilters, InventoryFilter } from '@/data/carsData';
 
 const FeaturedCars = () => {
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedFilter = searchParams.get('vehicleType');
+  const selectedFilter: InventoryFilter = inventoryFilters.find(filter => filter === requestedFilter) ?? 'All';
 
-  const availableCars = cars.filter((car) => car.status !== 'sold');
+  const availableCars = filterAvailableCars('All');
+  const visibleCars = filterAvailableCars(selectedFilter);
+
+  const selectFilter = (filter: InventoryFilter) => {
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      if (filter === 'All') next.delete('vehicleType');
+      else next.set('vehicleType', filter);
+      return next;
+    }, { preventScrollReset: true });
+  };
 
   const handleCarClick = (car: Car) => {
     setSelectedCar(car);
@@ -34,8 +49,25 @@ const FeaturedCars = () => {
           </p>
         </div>
 
+        <div role="group" aria-label="Filter available vehicles by type" className="mb-8 flex flex-wrap justify-center gap-3">
+          {inventoryFilters.map(filter => (
+            <Button
+              key={filter}
+              type="button"
+              variant={selectedFilter === filter ? 'default' : 'outline'}
+              aria-pressed={selectedFilter === filter}
+              onClick={() => selectFilter(filter)}
+              className="rounded-full px-5"
+            >
+              {filter}
+              <span className="rounded-full bg-current/10 px-2 py-0.5 text-xs">{filterAvailableCars(filter).length}</span>
+            </Button>
+          ))}
+        </div>
+
+        <p className="sr-only" role="status">Showing {visibleCars.length} available {selectedFilter === 'All' ? 'vehicles' : selectedFilter.toLowerCase()}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {availableCars.map((car, index) => (
+          {visibleCars.map((car, index) => (
             <div
               key={car.id}
               className="animate-fade-in"
@@ -48,6 +80,7 @@ const FeaturedCars = () => {
             </div>
           ))}
         </div>
+        {visibleCars.length === 0 && <p className="py-8 text-center text-muted-foreground">No vehicles available in this category right now.</p>}
       </div>
 
       <CarDetailModal

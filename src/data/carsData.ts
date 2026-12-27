@@ -539,7 +539,8 @@ export const cars = [
     engineType: "V8",
     transmission: "Automatic",
     fuelEconomy: "18 city / 23 highway",
-    fuelType: "Gasoline"
+    fuelType: "Gasoline",
+    bodyType: "Truck"
   },
   {
     id: 19,
@@ -574,7 +575,8 @@ export const cars = [
     engineType: "4-Cylinder",
     transmission: "Automatic",
     fuelEconomy: "28 city / 34 highway",
-    fuelType: "Gasoline"
+    fuelType: "Gasoline",
+    bodyType: "Sedan"
   },
   {
     id: 20,
@@ -807,7 +809,8 @@ export const cars = [
     engineType: "4-Cylinder",
     transmission: "Automatic",
     fuelEconomy: "21 city / 28 highway",
-    fuelType: "Gasoline"
+    fuelType: "Gasoline",
+    bodyType: "SUV"
   },
   {
     id: 7,
@@ -845,7 +848,8 @@ export const cars = [
     engineType: "4-Cylinder",
     transmission: "CVT",
     fuelEconomy: "31 city / 40 highway",
-    fuelType: "Gasoline"
+    fuelType: "Gasoline",
+    bodyType: "Sedan"
   },
   {
     id: 1,
@@ -1238,3 +1242,14 @@ export const cars = [
 ];
 
 export type Car = typeof cars[0];
+
+export const inventoryFilters = ["All", "Cars", "Trucks", "SUVs"] as const;
+export type InventoryFilter = typeof inventoryFilters[number];
+
+export const filterAvailableCars = (filter: InventoryFilter) => cars.filter(car => {
+  if (car.status === "sold") return false;
+  if (filter === "All") return true;
+  if (filter === "Trucks") return car.bodyType === "Truck";
+  if (filter === "SUVs") return car.bodyType === "SUV";
+  return ["Sedan", "Hatchback", "Minivan"].includes(car.bodyType);
+});
