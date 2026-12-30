@@ -95,7 +95,7 @@ export const cars = [
     bodyType: "Sedan",
     paintColor: "Blue",
     interiorColor: "Beige",
-    status: "available"
+    status: "sold"
   },
   {
     id: 34,
@@ -375,7 +375,8 @@ export const cars = [
     bodyType: "Sedan",
     driveType: "FWD",
     paintColor: "White",
-    interiorColor: "Gray"
+    interiorColor: "Gray",
+    status: "sold"
   },
   {
     id: 26,

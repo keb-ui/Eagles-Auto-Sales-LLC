@@ -6,7 +6,7 @@ describe("Available inventory type filters", () => {
     expect(filterAvailableCars("All").map(car => car.id)).toEqual(cars.filter(car => car.status !== "sold").map(car => car.id));
   });
   test("Cars includes sedans, hatchbacks and minivans", () => {
-    expect(filterAvailableCars("Cars").map(car => car.id)).toEqual([33, 34, 32, 31, 29, 28, 26, 19, 20, 21, 23, 22, 7]);
+    expect(filterAvailableCars("Cars").map(car => car.id)).toEqual([34, 32, 31, 29, 26, 19, 20, 21, 23, 22, 7]);
   });
   test("Trucks includes all available pickups in order", () => {
     expect(filterAvailableCars("Trucks").map(car => car.id)).toEqual([38, 37, 8]);
@@ -75,7 +75,7 @@ describe("2003 Toyota Tundra supplied details", () => {
 
 describe("November inventory additions", () => {
   const listings = [
-    { year: 2005, make: "Toyota", model: "Corolla CE", price: 4880, mileage: 168830, paintColor: "Blue", interiorColor: "Beige", condition: "Not provided", status: "available" },
+    { year: 2005, make: "Toyota", model: "Corolla CE", price: 4880, mileage: 168830, paintColor: "Blue", interiorColor: "Beige", condition: "Not provided", status: "sold" },
     { year: 2004, make: "Toyota", model: "Corolla LE", price: 4675, mileage: 123534, paintColor: "White", interiorColor: "Beige", condition: "2.8", status: "available" },
     { year: 2015, make: "Chevrolet", model: "Silverado 1500 LT", price: 6935, mileage: 155177, paintColor: "Green", interiorColor: "Black", condition: "2.4", status: "sold" },
     { year: 2007, make: "Honda", model: "CR-V LX", price: 5805, mileage: 157725, paintColor: "Green", interiorColor: "Beige", condition: "3.5", status: "available" },
@@ -99,6 +99,8 @@ describe("Vehicles sold since listing", () => {
   const sold = [
     { id: 25, year: 2016, make: "Honda", model: "Odyssey LX" },
     { id: 35, year: 2015, make: "Chevrolet", model: "Silverado 1500 LT" },
+    { id: 33, year: 2005, make: "Toyota", model: "Corolla CE" },
+    { id: 28, year: 2020, make: "Toyota", model: "Corolla SE" },
   ];
   for (const vehicle of sold) {
     test(`${vehicle.year} ${vehicle.make} ${vehicle.model} shows as sold`, () => {
