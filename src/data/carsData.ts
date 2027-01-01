@@ -63,7 +63,7 @@ export const cars = [
     bodyType: "Truck",
     paintColor: "Black",
     interiorColor: "Brown",
-    status: "available"
+    status: "sold"
   },
   {
     id: 33,
@@ -768,7 +768,8 @@ export const cars = [
     fuelEconomy: "28 city / 38 highway",
     fuelType: "Gasoline",
     bodyType: "Sedan",
-    driveType: "FWD"
+    driveType: "FWD",
+    status: "sold"
   },
   {
     id: 12,

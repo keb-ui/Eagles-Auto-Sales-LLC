@@ -6,10 +6,10 @@ describe("Available inventory type filters", () => {
     expect(filterAvailableCars("All").map(car => car.id)).toEqual(cars.filter(car => car.status !== "sold").map(car => car.id));
   });
   test("Cars includes sedans, hatchbacks and minivans", () => {
-    expect(filterAvailableCars("Cars").map(car => car.id)).toEqual([34, 32, 31, 29, 26, 19, 20, 21, 23, 22, 7]);
+    expect(filterAvailableCars("Cars").map(car => car.id)).toEqual([34, 32, 31, 29, 26, 19, 20, 21, 23, 7]);
   });
   test("Trucks includes all available pickups in order", () => {
-    expect(filterAvailableCars("Trucks").map(car => car.id)).toEqual([38, 37, 8]);
+    expect(filterAvailableCars("Trucks").map(car => car.id)).toEqual([38, 8]);
   });
   test("SUVs includes all available SUVs in order", () => {
     expect(filterAvailableCars("SUVs").map(car => car.id)).toEqual([36, 27, 24, 12]);
@@ -20,6 +20,8 @@ describe("Available inventory type filters", () => {
     }
     expect(filterAvailableCars("Cars").some(car => car.id === 25)).toBe(false);
     expect(filterAvailableCars("Trucks").some(car => car.id === 35)).toBe(false);
+    expect(filterAvailableCars("Cars").some(car => car.id === 22)).toBe(false);
+    expect(filterAvailableCars("Trucks").some(car => car.id === 37)).toBe(false);
   });
 });
 
@@ -58,10 +60,10 @@ describe("2003 Toyota Tundra supplied details", () => {
     expect(truck()?.features).toContain("Access Cab");
     expect(truck()?.features).toContain("Limited Trim");
     expect(truck()?.price).toBe(5000);
-    expect(truck()?.status).toBe("available");
+    expect(truck()?.status).toBe("sold");
   });
-  test("places the Tundra immediately after the Titan in available inventory", () => {
-    expect(cars.filter(car => car.status !== "sold")[1]?.id).toBe(37);
+  test("keeps the sold Tundra out of available inventory", () => {
+    expect(filterAvailableCars("All").some(car => car.id === 37)).toBe(false);
   });
   test("uses ten photos with the exterior first and odometer last", () => {
     expect(truck()?.images).toHaveLength(10);
@@ -101,6 +103,8 @@ describe("Vehicles sold since listing", () => {
     { id: 35, year: 2015, make: "Chevrolet", model: "Silverado 1500 LT" },
     { id: 33, year: 2005, make: "Toyota", model: "Corolla CE" },
     { id: 28, year: 2020, make: "Toyota", model: "Corolla SE" },
+    { id: 22, year: 2013, make: "Hyundai", model: "Elantra" },
+    { id: 37, year: 2003, make: "Toyota", model: "Tundra" },
   ];
   for (const vehicle of sold) {
     test(`${vehicle.year} ${vehicle.make} ${vehicle.model} shows as sold`, () => {
