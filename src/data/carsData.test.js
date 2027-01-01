@@ -12,7 +12,7 @@ describe("Available inventory type filters", () => {
     expect(filterAvailableCars("Trucks").map(car => car.id)).toEqual([38, 8]);
   });
   test("SUVs includes all available SUVs in order", () => {
-    expect(filterAvailableCars("SUVs").map(car => car.id)).toEqual([36, 27, 24, 12]);
+    expect(filterAvailableCars("SUVs").map(car => car.id)).toEqual([36, 27, 24, 12, 39, 40]);
   });
   test("sold vehicles never appear in any filter or its count", () => {
     for (const filter of inventoryFilters) {
@@ -139,5 +139,23 @@ describe("CR-V LX approved features", () => {
   const features = ["JVC Touch-Screen Stereo", "Dual-Zone Climate Control", "Automatic Transmission", "4-Wheel Drive", "Fold-Down Rear Seats"];
   test("vehicle 36 lists the features confirmed from its photos", () => {
     expect(cars.find(car => car.id === 36)?.features).toEqual(features);
+  });
+});
+describe("2006 4Runner and 2010 Highlander coming soon listings", () => {
+  const listings = [
+    { id: 39, year: 2006, make: "Toyota", model: "4Runner" },
+    { id: 40, year: 2010, make: "Toyota", model: "Highlander" },
+  ];
+  for (const listing of listings) {
+    const findCar = () => cars.find(car => car.id === listing.id);
+    test(`${listing.year} ${listing.make} ${listing.model} is available with price and mileage pending`, () => {
+      expect(findCar()).toMatchObject({ ...listing, price: null, mileage: null, status: "available", bodyType: "SUV" });
+    });
+    test(`${listing.year} ${listing.make} ${listing.model} says details are coming soon`, () => {
+      expect(findCar()?.description).toContain("coming soon");
+    });
+  }
+  test("both new SUVs appear at the end of the SUVs filter", () => {
+    expect(filterAvailableCars("SUVs").map(car => car.id)).toEqual([36, 27, 24, 12, 39, 40]);
   });
 });
